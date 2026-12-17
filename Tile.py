@@ -1,15 +1,17 @@
 import enum
-
+from GraphicsHandler import images
 
 
 class TileType(enum.Enum):
-    WALL = (0, "wall.png", None)
-    FLOOR = (1, "floor.png", "texture.png")
-    CHEST = (3, "chestC.png", "chestO.png")
-    DOOR = (4, "doorC.png", "doorO.png")
-    PLAYER = (5, ("playerU.png", "playerR.png", "playerD.png", "playerL.png"), None)
-    ENEMY = (6, ("enemy1.png", "enemy2.png", "enemy3.png"), None)
-    ROUTE = (7, "route.png", None)
+    WALL = (0, images["wall"], None)
+    FLOOR = (1, images["floor"], None)#images["texture"])
+    CHEST = (3, images["chestC"], images["chestO"])
+    DOOR = (4, images["door"], None)#images["doorO"])
+    #PLAYER = (5, (images["playerU"], images["playerR"], images["playerD"], images["playerL"]), None)
+    #ENEMY = (6, (images["enemy1"], images["enemy2"], images["enemy3"]), None)
+    PLAYER = (5, images["player"], None)
+    ENEMY = (6, images["enemy"], None)
+    ROUTE = (7, images["route"], None)
 
     def __init__(self, value, icon, altIcon):
         self.value = value
