@@ -14,7 +14,7 @@ class TileType(enum.Enum):
     ROUTE = (7, images["route"], None)
 
     def __init__(self, value, icon, altIcon):
-        self.value = value
+        self._value_ = value
         self.icon = icon
         self.altIcon = altIcon
 
@@ -22,4 +22,3 @@ class Tile():
     def __init__(self, type=TileType.FLOOR, walkable=True):
         self.type = type
         self.walkable = walkable
-        
